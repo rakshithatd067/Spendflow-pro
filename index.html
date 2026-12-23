@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SpendFlow Pro</title><link rel="stylesheet" href="style.css"></head><body>
+<nav><h1>SpendFlow Pro</h1><p>Every Transaction Connected.<br>Every Rupee Accounted For.</p><a href="#dash">Dashboard</a><a href="#list">Linked list</a><a href="#tx">Transactions</a></nav>
+<main>
+<section id="dash"><h2>Dashboard</h2><div id="stats" class="grid"></div>
+<label>Monthly budget ₹ <input id="budget" type="number" min="0"></label><progress id="bar" max="100"></progress> <span id="btext"></span>
+<div class="charts"><div><canvas id="pie"></canvas></div><div><canvas id="months"></canvas></div></div></section>
+<section id="list"><h2>Doubly linked list</h2><div id="viz"></div>
+<div class="tools"><input id="pos" type="number" min="0" placeholder="Position (from 0)"><input id="key" placeholder="ID or name">
+<button data-op="begin">Insert at beginning</button><button data-op="end">Insert at end</button><button data-op="at">Insert at position</button><button data-op="first">Delete first</button><button data-op="last">Delete last</button><button data-op="byid">Delete by ID</button><button data-op="search">Search</button><button data-op="fwd">Traverse forward</button><button data-op="back">Traverse backward</button><button data-op="rev">Reverse</button><button data-op="count">Count nodes</button><button data-op="reset">Reset list</button><button data-op="undo">Undo</button><button data-op="redo">Redo</button>
+<label>Delay <input id="speed" type="range" min="100" max="1500" value="500"></label></div>
+<p id="status" role="status">Insert uses the form below.</p><ol id="steps"></ol><p id="stack"></p></section>
+<section id="tx"><h2>Transactions</h2><form id="form" class="tools"><input name="name" placeholder="Name" required><input name="amount" type="number" min="0.01" step="0.01" placeholder="Amount ₹" required><select name="type"><option value="expense">Expense</option><option value="income">Income</option></select><select name="cat"><option>Food</option><option>Travel</option><option>Books</option><option>Shopping</option><option>Bills</option><option>Salary</option><option>Other</option></select><input name="date" type="date" required><button>Add at end</button></form>
+<input id="find" placeholder="Filter by name or category"><table><tbody id="rows"></tbody></table></section>
+</main><script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script><script src="dll.js"></script><script src="app.js"></script></body></html>
